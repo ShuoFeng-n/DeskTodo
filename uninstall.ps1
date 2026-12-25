@@ -5,10 +5,10 @@ function New-UnicodeText([int[]]$Codes) {
   return -join ($Codes | ForEach-Object { [char]$_ })
 }
 
-$ShortcutName = (New-UnicodeText @(0x6BCF, 0x5468, 0x4EFB, 0x52A1, 0x4EE3, 0x529E, 0x002D, 0x900F, 0x660E, 0x5C0F, 0x7EC4, 0x4EF6)) + ".lnk"
-$ShortcutPath = Join-Path ([Environment]::GetFolderPath("Desktop")) $ShortcutName
+$ShortcutName = (New-UnicodeText @(0x6BCF, 0x5468, 0x4EFB, 0x52A1, 0x4EE3, 0x529E, 0x002D, 0x684C, 0x9762, 0x5C0F, 0x7EC4, 0x4EF6)) + ".lnk"
+$legacyName = $ShortcutName.Replace((New-UnicodeText @(0x684C, 0x9762)), (New-UnicodeText @(0x900F, 0x660E)))
 
-Write-Host "Uninstalling weekly todo transparent desktop widget..." -ForegroundColor Cyan
+Write-Host "Uninstalling weekly todo desktop widget..." -ForegroundColor Cyan
 
 Get-CimInstance Win32_Process -Filter "Name = 'electron.exe'" |
   Where-Object { $_.CommandLine -like "*$InstallDir*" } |
@@ -16,8 +16,13 @@ Get-CimInstance Win32_Process -Filter "Name = 'electron.exe'" |
     Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
   }
 
-if (Test-Path -LiteralPath $ShortcutPath) {
-  Remove-Item -LiteralPath $ShortcutPath -Force
+$wsh = New-Object -ComObject WScript.Shell
+foreach ($name in @($ShortcutName, $legacyName)) {
+  $shortcutPath = Join-Path ([Environment]::GetFolderPath("Desktop")) $name
+  if ((Test-Path -LiteralPath $shortcutPath) -and
+      $wsh.CreateShortcut($shortcutPath).TargetPath -eq (Join-Path $InstallDir "weekly-widget\node_modules\electron\dist\electron.exe")) {
+    Remove-Item -LiteralPath $shortcutPath -Force
+  }
 }
 
 if (Test-Path -LiteralPath $InstallDir) {

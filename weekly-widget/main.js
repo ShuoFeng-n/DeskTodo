@@ -8,19 +8,20 @@ let alwaysOnTop = false;
 
 function createWidgetWindow() {
   const workArea = screen.getPrimaryDisplay().workArea;
-  const width = 760;
-  const height = 860;
+  const width = 460;
+  const height = 640;
 
   widgetWindow = new BrowserWindow({
     width,
     height,
     x: Math.max(workArea.x + 24, workArea.x + workArea.width - width - 48),
-    y: workArea.y + 48,
-    minWidth: 560,
-    minHeight: 640,
+    y: Math.min(workArea.y + 148, workArea.y + Math.max(0, workArea.height - height)),
+    minWidth: 240,
+    minHeight: 180,
     frame: false,
-    transparent: true,
-    backgroundColor: "#00000000",
+    transparent: false,
+    backgroundColor: "#252b35",
+    thickFrame: true,
     hasShadow: false,
     resizable: true,
     movable: true,

@@ -16,9 +16,15 @@ function New-UnicodeText([int[]]$Codes) {
   return -join ($Codes | ForEach-Object { [char]$_ })
 }
 
-$ShortcutName = (New-UnicodeText @(0x6BCF, 0x5468, 0x4EFB, 0x52A1, 0x4EE3, 0x529E, 0x002D, 0x900F, 0x660E, 0x5C0F, 0x7EC4, 0x4EF6)) + ".lnk"
+$ShortcutName = (New-UnicodeText @(0x6BCF, 0x5468, 0x4EFB, 0x52A1, 0x4EE3, 0x529E, 0x002D, 0x684C, 0x9762, 0x5C0F, 0x7EC4, 0x4EF6)) + ".lnk"
 if (-not $ShortcutPath) {
-  $ShortcutPath = Join-Path ([Environment]::GetFolderPath("Desktop")) $ShortcutName
+  $desktop = [Environment]::GetFolderPath("Desktop")
+  $ShortcutPath = Join-Path $desktop $ShortcutName
+  $legacyName = $ShortcutName.Replace((New-UnicodeText @(0x684C, 0x9762)), (New-UnicodeText @(0x900F, 0x660E)))
+  $legacyPath = Join-Path $desktop $legacyName
+  if ((Test-Path -LiteralPath $legacyPath) -and -not (Test-Path -LiteralPath $ShortcutPath)) {
+    $ShortcutPath = $legacyPath
+  }
 }
 
 function Write-Step([string]$Message) {
@@ -62,7 +68,7 @@ function Download-Source {
 
   New-Item -ItemType Directory -Force -Path $TempRoot | Out-Null
   $url = "https://github.com/$Repo/archive/refs/heads/$Branch.zip"
-  Invoke-WebRequest -Uri $url -OutFile $ZipPath
+  Invoke-WebRequest -Uri $url -OutFile $ZipPath -UseBasicParsing
 
   Write-Step "Extracting source"
   Expand-Archive -LiteralPath $ZipPath -DestinationPath $TempRoot -Force
@@ -82,7 +88,8 @@ function Download-Source {
 function Install-Dependencies {
   Write-Step "Installing Electron dependencies"
   $widgetDir = Join-Path $InstallDir "weekly-widget"
-  npm install --prefix $widgetDir
+  npm.cmd ci --prefix $widgetDir
+  if ($LASTEXITCODE -ne 0) { throw "Could not install Electron dependencies." }
 }
 
 function Create-Shortcut {
@@ -101,7 +108,7 @@ function Create-Shortcut {
   $link.Arguments = "`"$widgetDir`""
   $link.WorkingDirectory = $widgetDir
   $link.IconLocation = "$electron,0"
-  $link.Description = "Open weekly todo transparent desktop widget"
+  $link.Description = "Open the weekly todo desktop widget"
   $link.Save()
 
   Write-Host "Shortcut: $ShortcutPath" -ForegroundColor Green
@@ -116,7 +123,7 @@ function Start-Widget {
 
 try {
   [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-  Write-Step "Installing weekly todo transparent desktop widget"
+  Write-Step "Installing weekly todo desktop widget"
   Ensure-Node
   Download-Source
   Install-Dependencies
