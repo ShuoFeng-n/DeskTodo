@@ -7,7 +7,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$Repo = "ShuoFeng-n/meizhou-renwu-daiban-weekly-todo-widget"
+$Repo = "ShuoFeng-n/DeskTodo"
 $Branch = "main"
 $TempRoot = Join-Path ([System.IO.Path]::GetTempPath()) "weekly-todo-widget-install"
 $ZipPath = Join-Path $TempRoot "source.zip"
@@ -90,6 +90,8 @@ function Install-Dependencies {
   $widgetDir = Join-Path $InstallDir "weekly-widget"
   npm.cmd ci --prefix $widgetDir
   if ($LASTEXITCODE -ne 0) { throw "Could not install Electron dependencies." }
+  node (Join-Path $widgetDir "node_modules\electron\install.js")
+  if ($LASTEXITCODE -ne 0) { throw "Could not download Electron." }
 }
 
 function Create-Shortcut {

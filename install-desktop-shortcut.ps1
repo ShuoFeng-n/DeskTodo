@@ -6,7 +6,10 @@ $electron = Join-Path $widgetDir "node_modules\electron\dist\electron.exe"
 
 if (-not (Test-Path $electron)) {
   Write-Host "Installing dependencies..."
-  npm install --prefix $widgetDir
+  npm.cmd install --prefix $widgetDir
+  if ($LASTEXITCODE -ne 0) { throw "Could not install Electron dependencies." }
+  node (Join-Path $widgetDir "node_modules\electron\install.js")
+  if ($LASTEXITCODE -ne 0) { throw "Could not download Electron." }
 }
 
 $desktop = [Environment]::GetFolderPath("Desktop")

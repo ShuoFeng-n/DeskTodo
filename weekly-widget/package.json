@@ -1,13 +1,35 @@
 {
   "name": "weekly-todo-widget",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "author": "ShuoFeng-n",
+  "license": "MIT",
   "private": true,
   "description": "A compact, resizable Windows todo widget with a dark theme and local storage.",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "npx --yes electron-builder@26.18.0 --win nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "io.github.shuofeng-n.desktodo",
+    "productName": "DeskTodo",
+    "files": ["main.js", "preload.js"],
+    "extraResources": [
+      { "from": "../weekly-todo.html", "to": "weekly-todo.html" },
+      { "from": "../LICENSE", "to": "LICENSE.txt" }
+    ],
+    "win": {
+      "icon": "../assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "DeskTodo-Setup.exe",
+      "createDesktopShortcut": true,
+      "runAfterFinish": true
+    }
   },
   "devDependencies": {
-    "electron": "^37.2.6"
+    "electron": "45.8.2"
   }
 }

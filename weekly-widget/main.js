@@ -1,7 +1,7 @@
 const { app, BrowserWindow, ipcMain, screen } = require("electron");
 const path = require("path");
 
-const widgetHtml = path.join(__dirname, "..", "weekly-todo.html");
+const widgetHtml = path.join(app.isPackaged ? process.resourcesPath : path.dirname(__dirname), "weekly-todo.html");
 
 let widgetWindow;
 let alwaysOnTop = false;
@@ -26,7 +26,7 @@ function createWidgetWindow() {
     resizable: true,
     movable: true,
     show: false,
-    title: "每周任务代办",
+    title: "DeskTodo",
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,

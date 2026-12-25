@@ -1,4 +1,5 @@
 node_modules/
+weekly-widget/dist/
 npm-debug.log*
 *.log
 

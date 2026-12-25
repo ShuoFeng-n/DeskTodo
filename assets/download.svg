@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="44" viewBox="0 0 224 44">
+  <rect x="0.5" y="0.5" width="223" height="43" rx="11" fill="#68e0c0" stroke="#45bea1"/>
+  <g fill="none" stroke="#162032" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 13v12m-5-5 5 5 5-5m-13 6v4h16v-4"/>
+  </g>
+  <text x="48" y="27.5" fill="#162032" font-family="Segoe UI,Arial,Microsoft YaHei,sans-serif" font-size="15" font-weight="600">下载 · Windows x64</text>
+</svg>
