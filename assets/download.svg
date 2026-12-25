@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="224" height="44" viewBox="0 0 224 44">
-  <rect x="0.5" y="0.5" width="223" height="43" rx="11" fill="#68e0c0" stroke="#45bea1"/>
-  <g fill="none" stroke="#162032" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M30 13v12m-5-5 5 5 5-5m-13 6v4h16v-4"/>
-  </g>
-  <text x="48" y="27.5" fill="#162032" font-family="Segoe UI,Arial,Microsoft YaHei,sans-serif" font-size="15" font-weight="600">下载 · Windows x64</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="54" viewBox="0 0 280 54" role="img" aria-label="下载 DeskTodo · Windows x64">
+  <path id="key" fill="#9483b5" stroke="#483953" stroke-width="2" d="M9 2h262v4h6v4h2v34h-3v5h-5v3H9v-3H4v-5H1V10h3V6h5z"/>
+  <path fill="#a3f0d7" stroke="#483953" stroke-width="2" d="M9 2h262v4h6v4h2v27h-3v5h-5v3H9v-3H4v-5H1V10h3V6h5z"/>
+  <path fill="#e3fff3" d="M10 4h260v3H10zM6 8h4v4H6z"/>
+  <path fill="#40364f" d="M29 13h4v10h4v-3h4v4h-4v3h-4v3h-4v-3h-4v-3h-4v-4h4v3h4zM21 31h20v3H21z"/>
+  <text x="137" y="30" text-anchor="middle" font-family="Segoe UI,Arial,Microsoft YaHei,sans-serif" font-size="17" font-weight="700" fill="#372f47">下载 Windows 版</text>
+  <path fill="#483953" d="M214 13h43v21h-43z"/>
+  <text x="235" y="28" text-anchor="middle" font-family="monospace" font-size="14" fill="#fff0f6">x64</text>
 </svg>

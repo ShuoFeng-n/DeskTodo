@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="140" viewBox="0 0 560 140" role="img" aria-label="DeskTodo">
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      .eyes { transform-origin: 16px 13px; animation: blink 4s infinite; }
+      .star { animation: glow 2s ease-in-out infinite alternate; }
+    }
+    @keyframes blink { 0%,92%,98%,100% {transform:scaleY(1)} 95% {transform:scaleY(.25)} }
+    @keyframes glow { to {opacity:.45} }
+  </style>
+  <defs>
+    <linearGradient id="peach" x2="0" y2="1"><stop offset=".5" stop-color="#ffe2e7"/><stop offset=".5" stop-color="#ffb5cb"/></linearGradient>
+    <linearGradient id="mint" x2="0" y2="1"><stop offset=".5" stop-color="#d1fff0"/><stop offset=".5" stop-color="#8de4d3"/></linearGradient>
+    <path id="spark" d="M-2-10h4v6h2v2h6v4H4v2H2v6h-4V4h-2V2h-6v-4h6v-2h2Z" fill="#ffe38b" stroke="#69506d" stroke-width="2"/>
+    <path id="heart" fill="#ff9ebb" stroke="#633e5d" stroke-width="2" d="M0 3h3V0h6v3h3V0h6v3h3v6h-3v3h-3v3h-3v3H9v-3H6v-3H3V9H0Z"/>
+    <g id="name" fill-rule="evenodd" paint-order="stroke fill">
+      <path transform="translate(0.00 0)" fill="url(#peach)" d="M0 0H6V1H7V2H8V8H7V9H6V10H0ZM2 2V8H5V7H6V3H5V2Z"/>
+      <path transform="translate(9.65 0)" fill="url(#peach)" d="M1 3H6V4H7V7H2V8H6V10H1V9H0V4H1ZM2 5V6H5V5Z"/>
+      <path transform="translate(18.30 0)" fill="url(#peach)" d="M1 3H7V5H2V6H6V7H7V9H6V10H0V8H5V7H1V6H0V4H1Z"/>
+      <path transform="translate(26.95 0)" fill="url(#peach)" d="M0 0H2V5H3V4H4V3H7V4H6V5H5V6H4V7H5V8H6V9H7V10H4V9H3V8H2V10H0Z"/>
+      <path transform="translate(36.60 0)" fill="url(#mint)" d="M0 0H8V2H5V10H3V2H0Z"/>
+      <path transform="translate(46.25 0)" fill="url(#mint)" d="M1 3H6V4H7V9H6V10H1V9H0V4H1ZM2 5V8H5V5Z"/>
+      <path transform="translate(54.90 0)" fill="url(#mint)" d="M5 0H7V10H1V9H0V4H1V3H5ZM2 5V8H5V5Z"/>
+      <path transform="translate(63.55 0)" fill="url(#mint)" d="M1 3H6V4H7V9H6V10H1V9H0V4H1ZM2 5V8H5V5Z"/>
+    </g>
+  </defs>
+  <use href="#spark" x="18" y="77"/>
+  <use href="#heart" x="139" y="10"/>
+  <use href="#spark" x="271" y="32" class="star"/>
+  <use href="#spark" x="535" y="42"/>
+  <use href="#heart" transform="translate(486 109) scale(.65)" class="star"/>
+  <g transform="translate(26 6) scale(4)">
+    <g stroke="#483953" stroke-width="1" stroke-linejoin="miter" fill="#fff7e2">
+  <path d="M8 25H4v-1H3v-2H2v-4h1v-1h2v1h1v4h3z"/>
+  <path d="M7 17H6v-2H5v-5h1V3h3v1h1v1h1v1h3V5h5v1h3V5h1V4h1V3h3v7h1v5h-1v2h-1v1h-2v1h1v2h1v6h-2v1H9v-1H7v-6h1v-2h1v-1H7z"/>
+  <path fill="#ffadad" stroke="none" d="M7 5h1v1h1v1h1v1H7zM26 5h-1v1h-1v1h-1v1h3z"/>
+  <path fill="#ffcc91" stroke="none" d="M14 5.5h5V8h-1v1h-1V7h-1v2h-1V8h-1zM2.5 19h3v2h-3z"/>
+  <path fill="#ff9fab" stroke="none" d="M8 14h3v1.5H8zM22 14h3v1.5h-3z"/>
+  <path class="eyes" fill="#483953" stroke="none" d="M10 11h2v3h-2zM21 11h2v3h-2z"/>
+  <path fill="none" stroke-width=".8" d="M14 14v1.5h2.5V14v1.5H19V14"/>
+  <path fill="#b7f0da" d="M10 18h13v11H10z"/>
+  <path fill="#fffdf5" d="M14 17h5v2h-5z"/>
+  <path fill="none" stroke="#337c70" stroke-width="1.5" d="M13.5 23l2 2 4-4"/>
+  <path d="M8 20h4v1h1v2h-1v1H9v-1H8m17-3h-4v1h-1v2h1v1h3v-1h1"/>
+</g>
+  </g>
+  <g transform="translate(168 39) scale(5)">
+    <g stroke="#fff5f2" stroke-width="2.04"><use href="#name" y="1"/><use href="#name"/></g>
+    <g stroke="#493852" stroke-width="1.45"><use href="#name" y="1"/><use href="#name" y=".5"/><use href="#name"/></g>
+    <use href="#name"/>
+  </g>
+</svg>
